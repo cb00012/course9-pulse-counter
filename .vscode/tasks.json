@@ -1,0 +1,7 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {"label":"Build variant 9","type":"shell","command":"powershell","args":["-NoProfile","-ExecutionPolicy","Bypass","-File","tools/build.ps1"],"group":{"kind":"build","isDefault":true},"problemMatcher":["$gcc"]},
+    {"label":"Flash variant 9","type":"shell","command":"powershell","args":["-NoProfile","-ExecutionPolicy","Bypass","-File","tools/build.ps1","-Flash"],"problemMatcher":[]}
+  ]
+}

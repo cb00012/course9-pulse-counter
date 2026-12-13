@@ -97,7 +97,15 @@ void counter_change_mode(void)
     uint32_t key = irq_lock();
     counter_on_update(); /* Complete a pending event under the OLD mode. */
     g_mode ^= 1U;
-    timer_mode(g_mode == MODE_LATCH);
+    if (g_latched == 0U) {
+        /* Mode transitions define a fresh cycle, avoiding a partially counted
+         * cycle whose overflow would straddle two different OPM settings. */
+        timer_restart(g_requested_threshold, g_mode == MODE_LATCH);
+        g_active_threshold = g_requested_threshold;
+        g_count = 0U;
+    } else {
+        timer_mode(g_mode == MODE_LATCH);
+    }
     /* A latched result is released only by RESET, never by changing mode. */
     g_running = timer_running();
     leds_write(g_led != 0U, g_mode == MODE_LATCH, g_adc_fault != 0U);

@@ -1,0 +1,1 @@
+PASS: 19103 assertions; thresholds 2..100; AUTO/LATCH/RESET; pending IRQ; wrap; debounce

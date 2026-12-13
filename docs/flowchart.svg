@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1550" viewBox="0 0 1800 1550"><rect width="100%" height="100%" fill="white"/>
+<text x="350.5078125" y="69.25" font-family="Arial" font-size="38" font-weight="bold">Алгоритм счётчика импульсов: основной цикл и TIM2 IRQ</text>
+<rect x="120" y="115" width="700" height="135" fill="#f2f2f2" stroke="#222" stroke-width="3"/>
+<text x="200.0390625" y="174.0" font-family="Arial" font-size="34">Старт: GPIO, ADC1, TIM2, SysTick</text>
+<text x="179.546875" y="216.5" font-family="Arial" font-size="34">N по потенциометру; AUTO; CNT = 0</text>
+<polyline points="470,250 470,300" fill="none" stroke="#222222" stroke-width="4"/>
+<polygon points="470,300 463.47551698833155,286.49329346470984 476.52448301166845,286.49329346470984" fill="#222222" stroke="#222" stroke-width="3"/>
+<rect x="120" y="300" width="700" height="130" fill="#f2f2f2" stroke="#222" stroke-width="3"/>
+<text x="236.0234375" y="356.5" font-family="Arial" font-size="34">Каждые 10 мс: АЦП и фильтр</text>
+<text x="257.5" y="399.0" font-family="Arial" font-size="34">Новый N устойчив 150 мс?</text>
+<polyline points="470,430 470,475" fill="none" stroke="#222222" stroke-width="4"/>
+<polygon points="470,475 463.47551698833155,461.49329346470984 476.52448301166845,461.49329346470984" fill="#222222" stroke="#222" stroke-width="3"/>
+<rect x="120" y="475" width="700" height="170" fill="#f2f2f2" stroke="#222" stroke-width="3"/>
+<text x="213.5" y="530.25" font-family="Arial" font-size="34">Если N устойчив: принять 2..100</text>
+<text x="200.5078125" y="572.75" font-family="Arial" font-size="34">Если нет фиксации — новый цикл</text>
+<text x="255.0078125" y="615.25" font-family="Arial" font-size="34">Если есть — ждать RESET</text>
+<polyline points="470,645 470,695" fill="none" stroke="#222222" stroke-width="4"/>
+<polygon points="470,695 463.47551698833155,681.4932934647098 476.52448301166845,681.4932934647098" fill="#222222" stroke="#222" stroke-width="3"/>
+<rect x="120" y="695" width="700" height="150" fill="#f2f2f2" stroke="#222" stroke-width="3"/>
+<text x="182.5" y="740.25" font-family="Arial" font-size="34">Каждую 1 мс: опрос MODE и RESET</text>
+<text x="248.03125" y="782.75" font-family="Arial" font-size="34">Подавление дребезга 25 мс</text>
+<text x="294.0078125" y="825.25" font-family="Arial" font-size="34">RESET важнее MODE</text>
+<polyline points="470,845 470,895" fill="none" stroke="#222222" stroke-width="4"/>
+<polygon points="470,895 463.47551698833155,881.4932934647098 476.52448301166845,881.4932934647098" fill="#222222" stroke="#222" stroke-width="3"/>
+<rect x="120" y="895" width="700" height="170" fill="#f2f2f2" stroke="#222" stroke-width="3"/>
+<text x="185.5546875" y="950.25" font-family="Arial" font-size="34">При нажатии MODE: AUTO / LATCH</text>
+<text x="241.5078125" y="992.75" font-family="Arial" font-size="34">Нет фиксации — новый цикл</text>
+<text x="204.5078125" y="1035.25" font-family="Arial" font-size="34">Фиксация сохраняется до RESET</text>
+<polyline points="470,1065 470,1110" fill="none" stroke="#222222" stroke-width="4"/>
+<polygon points="470,1110 463.47551698833155,1096.49329346471 476.52448301166845,1096.49329346471" fill="#222222" stroke="#222" stroke-width="3"/>
+<rect x="120" y="1110" width="700" height="130" fill="#f2f2f2" stroke="#222" stroke-width="3"/>
+<text x="233.0390625" y="1166.5" font-family="Arial" font-size="34">При RESET: CNT = 0; LED = 0</text>
+<text x="161.515625" y="1209.0" font-family="Arial" font-size="34">Снять фиксацию; ARR = N - 1; CEN = 1</text>
+<polyline points="470,1240 470,1290" fill="none" stroke="#222222" stroke-width="4"/>
+<polygon points="470,1290 463.47551698833155,1276.49329346471 476.52448301166845,1276.49329346471" fill="#222222" stroke="#222" stroke-width="3"/>
+<rect x="120" y="1290" width="700" height="130" fill="#f2f2f2" stroke="#222" stroke-width="3"/>
+<text x="199.0234375" y="1346.5" font-family="Arial" font-size="34">AUTO: погасить LED через 100 мс</text>
+<text x="186.0234375" y="1389.0" font-family="Arial" font-size="34">Обновить переменные наблюдения</text>
+<polyline points="120,1355 65,1355 65,365 120,365" fill="none" stroke="#222222" stroke-width="4"/>
+<polygon points="120,365 106.49329346470985,371.52448301166845 106.49329346470985,358.47551698833155" fill="#222222" stroke="#222" stroke-width="3"/>
+<rect x="1030" y="115" width="650" height="135" fill="#f2f2f2" stroke="#222" stroke-width="3"/>
+<text x="1088.046875" y="174.0" font-family="Arial" font-size="34">Вход PA5: положительный фронт</text>
+<text x="1147.0234375" y="216.5" font-family="Arial" font-size="34">Аппаратно CNT = CNT + 1</text>
+<polyline points="1355,250 1355,300" fill="none" stroke="#222222" stroke-width="4"/>
+<polygon points="1355,300 1348.4755169883315,286.49329346470984 1361.5244830116685,286.49329346470984" fill="#222222" stroke="#222" stroke-width="3"/>
+<polygon points="1355,300 1675,400 1355,500 1035,400" fill="white" stroke="#222" stroke-width="3"/>
+<text x="1263.0" y="391.5" font-family="Arial" font-size="34">N-й фронт?</text>
+<text x="1213.515625" y="434.0" font-family="Arial" font-size="34">Обновление TIM2</text>
+<polyline points="1675,400 1740,400 1740,180 1680,180" fill="none" stroke="#222222" stroke-width="4"/>
+<polygon points="1680,180 1693.50670653529,173.47551698833155 1693.50670653529,186.52448301166845" fill="#222222" stroke="#222" stroke-width="3"/>
+<text x="1696.5078125" y="335.125" font-family="Arial" font-size="27">Нет</text>
+<polyline points="1355,500 1355,565" fill="none" stroke="#222222" stroke-width="4"/>
+<polygon points="1355,565 1348.4755169883315,551.4932934647098 1361.5244830116685,551.4932934647098" fill="#222222" stroke="#222" stroke-width="3"/>
+<text x="1393.5" y="540.125" font-family="Arial" font-size="27">Да</text>
+<rect x="1030" y="565" width="650" height="155" fill="#f2f2f2" stroke="#222" stroke-width="3"/>
+<text x="1132.015625" y="612.75" font-family="Arial" font-size="34">Аппаратно: CNT = 0, UIF = 1</text>
+<text x="1096.03125" y="655.25" font-family="Arial" font-size="34">В LATCH: OPM сбрасывает CEN</text>
+<text x="1157.0078125" y="697.75" font-family="Arial" font-size="34">Вызов обработчика TIM2</text>
+<polyline points="1355,720 1355,775" fill="none" stroke="#222222" stroke-width="4"/>
+<polygon points="1355,775 1348.4755169883315,761.4932934647098 1361.5244830116685,761.4932934647098" fill="#222222" stroke="#222" stroke-width="3"/>
+<rect x="1030" y="775" width="650" height="135" fill="#f2f2f2" stroke="#222" stroke-width="3"/>
+<text x="1142.0078125" y="834.0" font-family="Arial" font-size="34">IRQ: очистить UIF; LED = 1</text>
+<text x="1118.0" y="876.5" font-family="Arial" font-size="34">Запомнить время; g_events++</text>
+<polyline points="1355,910 1355,965" fill="none" stroke="#222222" stroke-width="4"/>
+<polygon points="1355,965 1348.4755169883315,951.4932934647098 1361.5244830116685,951.4932934647098" fill="#222222" stroke="#222" stroke-width="3"/>
+<polygon points="1355,965 1675,1065 1355,1165 1035,1065" fill="white" stroke="#222" stroke-width="3"/>
+<text x="1223.0234375" y="1077.75" font-family="Arial" font-size="34">Выбран LATCH?</text>
+<polyline points="1355,1165 1355,1240" fill="none" stroke="#222222" stroke-width="4"/>
+<polygon points="1355,1240 1348.4755169883315,1226.49329346471 1361.5244830116685,1226.49329346471" fill="#222222" stroke="#222" stroke-width="3"/>
+<text x="1393.5" y="1210.125" font-family="Arial" font-size="27">Да</text>
+<rect x="1030" y="1240" width="650" height="150" fill="#f2f2f2" stroke="#222" stroke-width="3"/>
+<text x="1111.5078125" y="1285.25" font-family="Arial" font-size="34">g_latched = 1; счёт остановлен</text>
+<text x="1141.5078125" y="1327.75" font-family="Arial" font-size="34">LED остаётся включённым</text>
+<text x="1202.5078125" y="1370.25" font-family="Arial" font-size="34">до нажатия RESET</text>
+<polyline points="1035,1065 930,1065 930,1430 1550,1430" fill="none" stroke="#222222" stroke-width="4"/>
+<polygon points="1550,1430 1536.49329346471,1436.5244830116685 1536.49329346471,1423.4755169883315" fill="#222222" stroke="#222" stroke-width="3"/>
+<text x="906.5078125" y="1150.125" font-family="Arial" font-size="27">Нет</text>
+<text x="963.53125" y="1485.875" font-family="Arial" font-size="29">AUTO: продолжить счёт следующей группы N</text>
+</svg>

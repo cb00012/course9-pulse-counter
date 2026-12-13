@@ -1,0 +1,10 @@
+arm-none-eabi-gcc -mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp-d16 -mfloat-abi=hard -DSTM32F429xx -DDEMO_SIGNAL=1 -Isrc -Ivendor/CMSIS/Core/Include -Ivendor/CMSIS/Device/ST/STM32F4xx/Include -std=c11 -O0 -g3 -ffunction-sections -fdata-sections -Wall -Wextra -Werror -c src/main.c -o build/main.o
+arm-none-eabi-gcc -mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp-d16 -mfloat-abi=hard -DSTM32F429xx -DDEMO_SIGNAL=1 -Isrc -Ivendor/CMSIS/Core/Include -Ivendor/CMSIS/Device/ST/STM32F4xx/Include -std=c11 -O0 -g3 -ffunction-sections -fdata-sections -Wall -Wextra -Werror -c src/counter.c -o build/counter.o
+arm-none-eabi-gcc -mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp-d16 -mfloat-abi=hard -DSTM32F429xx -DDEMO_SIGNAL=1 -Isrc -Ivendor/CMSIS/Core/Include -Ivendor/CMSIS/Device/ST/STM32F4xx/Include -std=c11 -O0 -g3 -ffunction-sections -fdata-sections -Wall -Wextra -Werror -c src/hardware.c -o build/hardware.o
+arm-none-eabi-gcc -mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp-d16 -mfloat-abi=hard -DSTM32F429xx -DDEMO_SIGNAL=1 -Isrc -Ivendor/CMSIS/Core/Include -Ivendor/CMSIS/Device/ST/STM32F4xx/Include -std=c11 -O0 -g3 -ffunction-sections -fdata-sections -Wall -Wextra -Werror -c src/syscalls.c -o build/syscalls.o
+arm-none-eabi-gcc build/main.o build/counter.o build/hardware.o build/syscalls.o build/system.o build/startup.o -mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp-d16 -mfloat-abi=hard -Tld/STM32F429ZITX_FLASH.ld --specs=nano.specs --specs=nosys.specs -Wl,--gc-sections -Wl,-Map=build/course9_counter.map -o build/course9_counter.elf
+arm-none-eabi-objcopy -O ihex build/course9_counter.elf build/course9_counter.hex
+arm-none-eabi-objcopy -O binary build/course9_counter.elf build/course9_counter.bin
+arm-none-eabi-size build/course9_counter.elf
+   text	   data	    bss	    dec	    hex	filename
+   4132	     12	   2612	   6756	   1a64	build/course9_counter.elf

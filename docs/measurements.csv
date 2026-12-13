@@ -1,0 +1,7 @@
+case,N,input_Hz,edges_before_LED,LED_interval_s,latch_stops,reset_restarts,evidence_file,actual_result
+AUTO_min,2,,,,,,,NOT_MEASURED
+AUTO_mid,5,,,,,,,NOT_MEASURED
+AUTO_max,100,,,,,,,NOT_MEASURED
+LATCH_hold,5,,,,,,,NOT_MEASURED
+RESET,5,,,,,,,NOT_MEASURED
+threshold_change,,,,,,,,NOT_MEASURED

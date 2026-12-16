@@ -117,14 +117,15 @@ powershell -ExecutionPolicy Bypass -File tools/test.ps1 -HostCompiler gcc
 
 Репозиторий: https://github.com/cb00012/course9-pulse-counter
 
-- [Актуальный отчёт Word](docs/Отчет_КР_Вариант9_по_требованиям_задания.docx)
-- [Актуальный отчёт PDF](docs/Отчет_КР_Вариант9_по_требованиям_задания.pdf)
+- [Актуальный отчёт Word](docs/Отчет_КР_Вариант9_с_дополнительной_диаграммой.docx)
+- [Актуальный отчёт PDF](docs/Отчет_КР_Вариант9_с_дополнительной_диаграммой.pdf)
 - [Электрическая схема](docs/schematic_report.png)
 - [Одностраничная блок-схема](docs/flowchart_report.png)
 - [MCUViewer: AUTO, N=2](docs/measured_auto_N2.png)
 - [MCUViewer: AUTO, увеличенный порог](docs/measured_auto_large.png)
 - `docs/github_qr.png`: QR-код на этот репозиторий.
 - `docs/build_log.txt`, `build_external_log.txt`, `test_log.txt`: журналы сборки и тестов.
+- [Ожидаемая диаграмма LATCH, порога и B1](docs/calculated_latch_reset.png): оформление в стиле MCUViewer; сценарий и значения сохранены в `.json` и `.csv`.
 - `docs/calculated_*.png`: расчётные диаграммы, не реальные измерения.
 
 Сохранена реальная локальная история разработки: исходная реализация,

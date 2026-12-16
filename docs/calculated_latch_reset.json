@@ -1,0 +1,14 @@
+{
+  "kind": "expected timing diagram",
+  "not_acquired": true,
+  "input_hz": 10,
+  "initial_mode": "LATCH",
+  "initial_N": 10,
+  "accepted_events": {
+    "2.0": "requested N=20 while latched",
+    "4.0": "B1 applies N=20 and releases latch",
+    "5.0": "B1 resets count before threshold",
+    "10.0": "B1 releases second latch"
+  },
+  "pulse_order": "input edge before accepted controls at coincident model timestamp"
+}

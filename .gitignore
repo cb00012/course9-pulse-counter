@@ -2,3 +2,12 @@ build/
 tests/*.exe
 docs/~$*
 *.tmp
+
+# Local teaching drafts are not part of the public repository.
+docs/*.docx
+!docs/report.docx
+docs/*.pdf
+!docs/report.pdf
+!docs/schematic_gost.pdf
+docs/*.md
+!docs/measurement_notes.md

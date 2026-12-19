@@ -11,12 +11,12 @@
 <polygon fill="white" stroke="none" points="-4,4 -4,-532.06 478,-532.06 478,4 -4,4"/>
 <g id="clust1" class="cluster">
 <title>cluster_s</title>
-<polygon fill="white" stroke="black" points="8,-280.72 8,-509.02 196,-509.02 196,-280.72 8,-280.72"/>
+<polygon fill="white" stroke="black" stroke-width="0" points="8,-280.72 8,-509.02 196,-509.02 196,-280.72 8,-280.72"/>
 <text xml:space="preserve" text-anchor="middle" x="102" y="-492.42" font-family="Arial" font-size="14.00">SysTick: каждая 1 мс</text>
 </g>
 <g id="clust2" class="cluster">
 <title>cluster_t</title>
-<polygon fill="white" stroke="black" points="204,-8 204,-520.06 466,-520.06 466,-8 204,-8"/>
+<polygon fill="white" stroke="black" stroke-width="0" points="204,-8 204,-520.06 466,-520.06 466,-8 204,-8"/>
 <text xml:space="preserve" text-anchor="middle" x="335" y="-503.46" font-family="Arial" font-size="14.00">TIM2: событие N&#45;го фронта</text>
 </g>
 <!-- s -->
